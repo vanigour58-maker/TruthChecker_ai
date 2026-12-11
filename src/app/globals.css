@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+:root {
+  --bg-page: #f8fafc;
+  --bg-surface: #ffffff;
+  --text-primary: #0f172a;
+  --text-muted: #475569;
+  --border-subtle: #e2e8f0;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Red wavy underline + subtle red tint for contradicted / inaccurate claims */
+.claim-incorrect {
+  text-decoration-line: underline;
+  text-decoration-style: wavy;
+  text-decoration-color: #ef4444;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  background-color: rgba(239, 68, 68, 0.11);
+  border-radius: 4px;
+  padding: 1px 4px;
+  transition: background-color 150ms ease, box-shadow 150ms ease;
+}
+
+.claim-incorrect:hover,
+.claim-incorrect[data-selected="true"] {
+  background-color: rgba(239, 68, 68, 0.2);
+  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.35);
+}
+
+/* Clean subtle green indicator for verified / OK claims */
+.claim-verified {
+  background-color: rgba(16, 185, 129, 0.08);
+  border-bottom: 1.5px solid rgba(16, 185, 129, 0.5);
+  border-radius: 4px;
+  padding: 1px 4px;
+  transition: background-color 150ms ease, box-shadow 150ms ease;
+}
+
+.claim-verified:hover,
+.claim-verified[data-selected="true"] {
+  background-color: rgba(16, 185, 129, 0.16);
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.3);
+}
+
+/* Amber dashed underline for unverified / ambiguous claims */
+.claim-unverified {
+  text-decoration-line: underline;
+  text-decoration-style: dashed;
+  text-decoration-color: #f59e0b;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  background-color: rgba(245, 158, 11, 0.1);
+  border-radius: 4px;
+  padding: 1px 4px;
+  transition: background-color 150ms ease, box-shadow 150ms ease;
+}
+
+.claim-unverified:hover,
+.claim-unverified[data-selected="true"] {
+  background-color: rgba(245, 158, 11, 0.18);
+  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.35);
+}
+
